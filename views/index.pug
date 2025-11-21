@@ -10,10 +10,26 @@ block content
       if val.completed > 0
         span Completed
       else
-        pan Not Completed
-      form(method='POST' action='/delete')
+        span Not Completed
+
+      form(method='POST' action='/delete' style='display:inline; margin-left:5px;')
         input(type='hidden', name='id', value=val.id)
         button(type='submit') Delete
+
+      form(method='POST' action='/toggle' style='display:inline; margin-left:5px;')
+        input(type='hidden', name='id', value=val.id)
+        button(type='submit')
+          if val.completed > 0
+            | Mark Not Completed
+          else
+            | Mark Completed
+
+      form(method='POST' action='/edit' style='display:inline; margin-left:5px;')
+        input(type='hidden', name='id', value=val.id)
+        input(type='text', name='task', value=val.task, required)
+        button(type='submit') Save
+
+
 
   hr
   h2 Add a new task
